@@ -158,6 +158,15 @@ def to_decision_out(decision: NetworkDecision) -> DecisionOut:
 
 # ─── Endpoints ────────────────────────────────────────────────────────────────
 
+@app.get("/", tags=["System"])
+def root():
+    """Негізгі бет: Сервер мәртебесін көрсетеді."""
+    return {
+        "project": "AVLB AI (Adaptive Validator Load Balancer)",
+        "status": "online",
+        "docs": "/docs"
+    }
+
 @app.get("/health", tags=["System"])
 def health():
     """Сервер тірі ме тексеру."""
